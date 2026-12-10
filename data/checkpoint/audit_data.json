@@ -1,0 +1,26 @@
+{
+ "mode": "DATA_PENUH",
+ "baris_berteks": 617696,
+ "grup_unik": 374509,
+ "baris_duplikat": 243187,
+ "persen_duplikat": 39.37,
+ "teks_konflik": 3086,
+ "baris_konflik": 213412,
+ "persen_baris_konflik": 34.55,
+ "batas_atas_akurasi": 97.75,
+ "median_kata": 4.0,
+ "persen_le2_kata": 41.23,
+ "median_kata_per_kelas": {
+  "Negative": 10.0,
+  "Neutral": 8.0,
+  "Positive": 2.0
+ },
+ "rasio_per_aplikasi": {
+  "BMKG": 11.1,
+  "JMO": 17.0,
+  "KAI": 4.3,
+  "Mobile JKN": 7.7,
+  "MyPertamina": 22.4,
+  "Satusehat": 7.4
+ }
+}

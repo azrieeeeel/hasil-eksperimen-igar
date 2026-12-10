@@ -1,0 +1,14 @@
+pemeriksaan,status,catatan
+Hasil layak dipakai di naskah,LULUS,mode DATA_PENUH (notebook ini hanya berjalan pada data penuh)
+Seluruh tahap 1-13 selesai,LULUS,lengkap
+Setiap konfigurasi punya 5 lipatan utuh,LULUS,"19 konfigurasi, semuanya lengkap"
+Tidak ada metrik kosong,LULUS,95 baris x 11 kolom
+Metrik berada di rentang 0-1,LULUS,wajar
+Skema B: tiap grup teks hanya di satu lipatan,LULUS,tidak ada grup teks yang terbelah
+Skema B: penugasan menutup seluruh baris,LULUS,"617696 baris, lipatan [1, 2, 3, 4, 5]"
+Skema A memang bocor (peran pembanding),LULUS,"11499 grup tersebar lintas lipatan, sesuai rancangan"
+Prediksi out-of-fold lengkap,LULUS,"16/16 konfigurasi, 0 sel kosong"
+Stratifikasi kelas tiap lipatan wajar,PERINGATAN,"selisih proporsi terbesar 0.0720 (ambang 0,02)"
+Jumlah baris cocok dengan audit BAB III,LULUS,617696 baris
+Sidik jari konfigurasi tercatat,LULUS,e836ecbdddf15281
+Versi pustaka tercatat untuk reproduksi,LULUS,python 3.13.18 | numpy 2.4.6 | pandas 2.2.3 | scikit-learn 1.6.1 | scipy 1.16.3 | imbalanced-learn 0.14.2 | Sastrawi ada

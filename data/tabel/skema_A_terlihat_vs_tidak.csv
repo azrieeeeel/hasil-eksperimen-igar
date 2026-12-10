@@ -1,0 +1,17 @@
+konfigurasi,kelompok,n,macro_f1
+A|LinearSVC|tanpa,terlihat,253346,0.6197
+A|LinearSVC|tanpa,tidak terlihat,364350,0.5768
+A|LinearSVC|ros,terlihat,253346,0.6745
+A|LinearSVC|ros,tidak terlihat,364350,0.6069
+A|LinearSVC|bobot,terlihat,253346,0.6753
+A|LinearSVC|bobot,tidak terlihat,364350,0.6322
+A|LinearSVC|smote,terlihat,253346,0.6522
+A|LinearSVC|smote,tidak terlihat,364350,0.608
+A|MultinomialNB|tanpa,terlihat,253346,0.6048
+A|MultinomialNB|tanpa,tidak terlihat,364350,0.559
+A|MultinomialNB|ros,terlihat,253346,0.6378
+A|MultinomialNB|ros,tidak terlihat,364350,0.5907
+A|MultinomialNB|bobot,terlihat,253346,0.6439
+A|MultinomialNB|bobot,tidak terlihat,364350,0.5894
+A|MultinomialNB|smote,terlihat,253346,0.6369
+A|MultinomialNB|smote,tidak terlihat,364350,0.5999

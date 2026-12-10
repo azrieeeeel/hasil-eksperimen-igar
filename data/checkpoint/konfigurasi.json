@@ -1,0 +1,41 @@
+{
+ "sidik": "e836ecbdddf15281",
+ "isi": {
+  "mode": "DATA_PENUH",
+  "SEED": 42,
+  "N_LIPATAN": 5,
+  "SMOTE_K": 5,
+  "SMOTE_TARGET": "not majority",
+  "TFIDF": {
+   "ngram_range": [
+    1,
+    1
+   ],
+   "min_df": 2,
+   "sublinear_tf": true,
+   "norm": "l2"
+  },
+  "SVC_KW": {
+   "C": 1.0,
+   "random_state": 42,
+   "dual": true
+  },
+  "MNB_ALPHA": 1.0,
+  "KELAS": [
+   "Negative",
+   "Neutral",
+   "Positive"
+  ],
+  "STRATEGI": [
+   "tanpa",
+   "ros",
+   "bobot",
+   "smote"
+  ],
+  "ALGO": [
+   "LinearSVC",
+   "MultinomialNB"
+  ]
+ },
+ "dibuat": "2026-11-12T13:37:40"
+}

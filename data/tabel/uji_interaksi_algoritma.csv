@@ -1,0 +1,7 @@
+skema,strategi,peningkatan_LinearSVC,peningkatan_MultinomialNB,selisih_peningkatan,t,p,p_holm,signifikan_0.05
+B,ros,0.0406,0.0393,0.0013,0.259,0.80828,0.80828,False
+B,bobot,0.0578,0.0402,0.0176,2.765,0.05061,0.10122,False
+B,smote,0.0331,0.0456,-0.0125,-6.58,0.00276,0.00828,True
+A,ros,0.0414,0.0414,0.0001,0.072,0.94605,0.94605,False
+A,bobot,0.0575,0.0411,0.0164,14.535,0.00013,0.00039,True
+A,smote,0.0365,0.0479,-0.0114,-12.283,0.00025,0.0005,True

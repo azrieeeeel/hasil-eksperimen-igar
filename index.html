@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hasil Eksperimen IGAR</title>
+<meta name="description" content="Hasil eksperimen penyeimbangan kelas dan pengendalian kebocoran data pada klasifikasi sentimen ulasan enam aplikasi layanan pemerintah (dataset IGAR, 617.696 ulasan).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hasil Eksperimen IGAR">
+<meta property="og:description" content="Hasil eksperimen penyeimbangan kelas dan pengendalian kebocoran data pada klasifikasi sentimen ulasan enam aplikasi layanan pemerintah (dataset IGAR, 617.696 ulasan).">
+<meta property="og:url" content="https://azrieeeeel.github.io/hasil-eksperimen-igar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6db5'/%3E%3Crect x='7' y='15' width='4.5' height='10' rx='1' fill='white'/%3E%3Crect x='13.75' y='9' width='4.5' height='16' rx='1' fill='white'/%3E%3Crect x='20.5' y='12' width='4.5' height='13' rx='1' fill='white'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('hx-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/tema.css">
+<link rel="stylesheet" href="assets/gaya.css">
+</head>
+<body>
+<div class="hx-halaman">
+<div class="hx">
+<nav class="hx-nav" id="navigasi" aria-label="Bagian halaman">
+  <a href="#ringkasan">Ringkasan</a>
+  <a href="#data">Data</a>
+  <a href="#protokol">Protokol</a>
+  <a href="#rm1">RM1 · Strategi</a>
+  <a href="#rm2">RM2 · Kebocoran</a>
+  <a href="#rm3">RM3 · Aplikasi</a>
+  <a href="#hipotesis">Hipotesis</a>
+  <a href="#reproduksi">Reproduksi</a>
+  <button type="button" class="hx-tema" id="tombol-tema" aria-label="Ganti tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+</nav>
+
+<header class="hx-hero" id="ringkasan">
+  <p class="hx-kicker">Hasil eksperimen data penuh · Seminar Proposal Tugas Akhir</p>
+  <h1 class="hx-title" id="judul">Penyeimbangan Kelas dan Pengendalian Kebocoran Data pada Klasifikasi Sentimen Ulasan Aplikasi Pemerintah</h1>
+  <p class="hx-author">Moch. Azril Bachtiar A.F. · NIM 231101064 · Teknik Informatika, Fakultas Sains dan Teknologi, Universitas Nahdlatul Ulama Sunan Giri</p>
+  <p class="hx-lede" id="temuan-utama">Pada protokol utama yang menjaga setiap grup teks tetap utuh (Skema B), <i>macro-F1</i> tertinggi dicapai <b class="dash-skeleton" data-draw="nilai" data-source="peringkatB" data-field="label" data-where="urut=1">—</b> sebesar <b class="dash-skeleton" data-draw="nilai" data-source="peringkatB" data-field="macro_f1" data-where="urut=1" data-fmt="f4">—</b>, naik <b class="dash-skeleton" data-draw="nilai" data-source="peringkatB" data-field="naik" data-where="urut=1" data-fmt="s4">—</b> dibanding tanpa penanganan. Kelas netral tetap menjadi kelas tersulit.</p>
+</header>
+
+<section class="hx-tiles" id="angka-kunci" aria-label="Angka kunci">
+  <div class="hx-tile" id="tile-svm">
+    <p class="hx-tile-label">Terbaik pada SVM</p>
+    <p class="hx-tile-sub"><span class="dash-skeleton" data-draw="nilai" data-source="terbaikAlg" data-field="strategi_label" data-where="algoritma=LinearSVC">—</span></p>
+    <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="terbaikAlg" data-field="macro_f1" data-where="algoritma=LinearSVC" data-fmt="f4">—</span></p>
+    <p class="hx-tile-sub"><i>macro-F1</i>, <span class="hx-up dash-skeleton" data-draw="nilai" data-source="terbaikAlg" data-field="naik" data-where="algoritma=LinearSVC" data-fmt="s4">—</span> dari tanpa penanganan</p>
+  </div>
+  <div class="hx-tile" id="tile-mnb">
+    <p class="hx-tile-label">Terbaik pada MNB</p>
+    <p class="hx-tile-sub"><span class="dash-skeleton" data-draw="nilai" data-source="terbaikAlg" data-field="strategi_label" data-where="algoritma=MultinomialNB">—</span></p>
+    <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="terbaikAlg" data-field="macro_f1" data-where="algoritma=MultinomialNB" data-fmt="f4">—</span></p>
+    <p class="hx-tile-sub"><i>macro-F1</i>, <span class="hx-up dash-skeleton" data-draw="nilai" data-source="terbaikAlg" data-field="naik" data-where="algoritma=MultinomialNB" data-fmt="s4">—</span> dari tanpa penanganan</p>
+  </div>
+  <div class="hx-tile" id="tile-baseline">
+    <p class="hx-tile-label">Baseline aturan panjang teks</p>
+    <p class="hx-tile-sub">ulasan ≤ 2 kata ditebak positif</p>
+    <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="baseline" data-field="macro_f1" data-where="kunci=panjang_teks" data-fmt="f4">—</span></p>
+    <p class="hx-tile-sub"><i>macro-F1</i>; kelas mayoritas <span class="dash-skeleton" data-draw="nilai" data-source="baseline" data-field="macro_f1" data-where="kunci=mayoritas" data-fmt="f4">—</span></p>
+  </div>
+  <div class="hx-tile" id="tile-skema-c">
+    <p class="hx-tile-label">Inflasi Skema C</p>
+    <p class="hx-tile-sub">SVM + SMOTE, dibanding Skema B</p>
+    <p class="hx-big"><span class="hx-warn-text dash-skeleton" data-draw="nilai" data-source="dekomposisi" data-field="inflasi_B_ke_C" data-where="algoritma=LinearSVC&amp;strategi=smote" data-fmt="s4">—</span></p>
+    <p class="hx-tile-sub">MNB + SMOTE <span class="dash-skeleton" data-draw="nilai" data-source="dekomposisi" data-field="inflasi_B_ke_C" data-where="algoritma=MultinomialNB&amp;strategi=smote" data-fmt="s4">—</span></p>
+  </div>
+  <div class="hx-tile" id="tile-skala">
+    <p class="hx-tile-label">Skala eksperimen</p>
+    <p class="hx-tile-sub"><span class="dash-skeleton" data-draw="nilai" data-source="jumlahLatih" data-field="skenario" data-row="0" data-fmt="int">—</span> skenario × 5 lipatan</p>
+    <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="jumlahLatih" data-field="pelatihan" data-row="0" data-fmt="int">—</span> <small>pelatihan</small></p>
+    <p class="hx-tile-sub"><span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=baris_berteks" data-fmt="int">—</span> ulasan · <span class="dash-skeleton" data-draw="nilai" data-source="waktu" data-field="jam" data-row="0" data-fmt="int">—</span> jam <span class="dash-skeleton" data-draw="nilai" data-source="waktu" data-field="menit" data-row="0" data-fmt="int">—</span> menit di Google Colab</p>
+  </div>
+</section>
+
+<section class="hx-sec" id="data">
+  <h2 class="hx-h2">Data: ulasan enam aplikasi layanan pemerintah</h2>
+  <p class="hx-p">Dataset IGAR v3 memuat <b class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=baris_berteks" data-fmt="int">—</b> ulasan berteks dengan tiga kelas sentimen. Kelas netral hanya <b class="dash-skeleton" data-draw="nilai" data-source="netralTotal" data-field="persen" data-row="0" data-fmt="pct2">—</b> dari seluruh ulasan, sehingga <i>accuracy</i> tinggi bisa dicapai tanpa pernah menebak kelas netral.</p>
+  <div class="hx-card" id="grafik-distribusi">
+    <h3 class="hx-h3">Komposisi kelas sentimen per aplikasi</h3>
+    <div class="hx-chart hx-chart-md dash-skeleton" data-draw="g-distribusi" data-source="distribusi" data-label="Batang bertumpuk komposisi kelas negatif, netral, dan positif pada enam aplikasi"></div>
+  </div>
+  <div class="hx-facts" id="fakta-data">
+    <div class="hx-fact"><p class="hx-fact-num"><span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=persen_duplikat" data-fmt="pct2">—</span></p><p class="hx-fact-txt">baris merupakan duplikat teks; hanya <span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=grup_unik" data-fmt="int">—</span> teks unik.</p></div>
+    <div class="hx-fact"><p class="hx-fact-num"><span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=persen_baris_konflik" data-fmt="pct2">—</span></p><p class="hx-fact-txt">baris memuat teks identik yang berlabel berbeda.</p></div>
+    <div class="hx-fact"><p class="hx-fact-num"><span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=persen_le2_kata" data-fmt="pct2">—</span></p><p class="hx-fact-txt">ulasan hanya dua kata atau kurang. Median panjang: positif <span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=median_kata_per_kelas.Positive" data-fmt="int">—</span>, netral <span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=median_kata_per_kelas.Neutral" data-fmt="int">—</span>, negatif <span class="dash-skeleton" data-draw="nilai" data-source="audit" data-field="nilai" data-where="butir=median_kata_per_kelas.Negative" data-fmt="int">—</span> kata.</p></div>
+  </div>
+</section>
+
+<section class="hx-sec" id="protokol">
+  <h2 class="hx-h2">Protokol evaluasi: tiga skema pembagian data</h2>
+  <p class="hx-p">Semua skema memakai validasi silang lima lipatan. Yang berbeda adalah cara data dibagi dan kapan TF-IDF serta penyeimbangan kelas dipasang.</p>
+  <div class="hx-schemes">
+    <div class="hx-scheme" id="skema-a">
+      <p class="hx-badge hx-badge-a">Skema A · pembanding</p>
+      <p class="hx-p-sm">Pembagian acak terstratifikasi (<i>StratifiedKFold</i>). TF-IDF dan penyeimbangan hanya pada data latih, tetapi teks yang sama bisa muncul di data latih dan data uji.</p>
+      <p class="hx-p-sm"><b class="dash-skeleton" data-draw="nilai" data-source="smoteDiag" data-field="nilai" data-where="butir=skema_A_persen_uji_teksnya_terlihat" data-fmt="pct2">—</b> baris uji memuat teks yang juga ada di data latih.</p>
+    </div>
+    <div class="hx-scheme hx-scheme-main" id="skema-b">
+      <p class="hx-badge hx-badge-b">Skema B · protokol utama</p>
+      <p class="hx-p-sm">Pembagian berbasis grup teks (<i>StratifiedGroupKFold</i>): satu teks beserta seluruh duplikatnya selalu berada di lipatan yang sama, sehingga duplikat tidak bocor dari data latih ke data uji.</p>
+    </div>
+    <div class="hx-scheme" id="skema-c">
+      <p class="hx-badge hx-badge-c">Skema C · diagnostik</p>
+      <p class="hx-p-sm">Meniru protokol sebagian penelitian terdahulu: TF-IDF dan SMOTE diterapkan pada seluruh data sebelum pembagian acak. Hanya dijalankan dengan SMOTE.</p>
+    </div>
+  </div>
+  <div class="hx-grid2">
+    <div class="hx-card" id="grafik-lipatan">
+      <h3 class="hx-h3">Ukuran data uji per lipatan</h3>
+      <p class="hx-p-sm">Skema B: <b class="dash-skeleton" data-draw="nilai" data-source="rentangLipatan" data-field="min" data-where="skema=B" data-fmt="int">—</b>–<b class="dash-skeleton" data-draw="nilai" data-source="rentangLipatan" data-field="max" data-where="skema=B" data-fmt="int">—</b> baris, karena grup besar seperti “ok” harus utuh di satu lipatan. Skema A: <b class="dash-skeleton" data-draw="nilai" data-source="rentangLipatan" data-field="min" data-where="skema=A" data-fmt="int">—</b>–<b class="dash-skeleton" data-draw="nilai" data-source="rentangLipatan" data-field="max" data-where="skema=A" data-fmt="int">—</b> baris.</p>
+      <div class="hx-chart hx-chart-sm dash-skeleton" data-draw="g-lipatan" data-source="auditLipatan" data-label="Batang ukuran data uji pada lima lipatan untuk Skema A dan Skema B"></div>
+    </div>
+    <div class="hx-card" id="integritas">
+      <h3 class="hx-h3">Pemeriksaan integritas hasil</h3>
+      <p class="hx-p-sm"><b class="hx-ok-text dash-skeleton" data-draw="nilai" data-source="hitungIntegritas" data-field="lulus" data-row="0" data-fmt="int">—</b> lulus, <b class="hx-warn-text dash-skeleton" data-draw="nilai" data-source="hitungIntegritas" data-field="peringatan" data-row="0" data-fmt="int">—</b> peringatan, <b class="dash-skeleton" data-draw="nilai" data-source="hitungIntegritas" data-field="gagal" data-row="0" data-fmt="int">—</b> gagal.</p>
+      <div class="hx-tablewrap">
+        <table class="hx-table" data-source="integritas" data-row-key="pemeriksaan">
+          <thead><tr><th data-field="pemeriksaan">Pemeriksaan</th><th data-field="status" data-fmt="status">Status</th><th data-field="catatan">Catatan</th></tr></thead>
+          <tbody data-draw="tabel"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hx-sec" id="rm1">
+  <p class="hx-rq">Rumusan masalah 1</p>
+  <h2 class="hx-h2">Strategi penyeimbangan kelas pada Skema B</h2>
+  <p class="hx-p">Delapan konfigurasi (2 algoritma × 4 strategi) dievaluasi dengan validasi silang lima lipatan. Batang adalah rata-rata lima lipatan; garis galat adalah simpangan bakunya.</p>
+  <div class="hx-card" id="grafik-strategi">
+    <div class="hx-seg" role="group" aria-label="Pilih metrik" id="pilih-metrik">
+      <button type="button" class="hx-seg-btn" data-metrik="macro_f1"><i>Macro-F1</i></button>
+      <button type="button" class="hx-seg-btn" data-metrik="f1_Neutral">F1 kelas netral</button>
+      <button type="button" class="hx-seg-btn" data-metrik="recall_Neutral">Recall kelas netral</button>
+      <button type="button" class="hx-seg-btn" data-metrik="accuracy"><i>Accuracy</i></button>
+    </div>
+    <div class="hx-chart hx-chart-lg dash-skeleton" data-draw="g-rm1" data-source="ringkasan baseline" data-label="Batang berkelompok metrik terpilih untuk empat strategi pada SVM dan MNB, Skema B"></div>
+    <p class="hx-note"><i>Accuracy</i> menyesatkan pada data timpang: tanpa penanganan, SVM memperoleh <i>accuracy</i> <b class="dash-skeleton" data-draw="nilai" data-source="ringkasan" data-field="accuracy_mean" data-where="kode=E01" data-fmt="f4">—</b> tetapi <i>recall</i> kelas netral hanya <b class="dash-skeleton" data-draw="nilai" data-source="ringkasan" data-field="recall_Neutral_mean" data-where="kode=E01" data-fmt="f4">—</b>.</p>
+  </div>
+  <div class="hx-card" id="uji-strategi">
+    <h3 class="hx-h3">Uji signifikansi terhadap tanpa penanganan</h3>
+    <p class="hx-p-sm"><i>Corrected resampled t-test</i> dengan koreksi Holm atas 28 perbandingan berpasangan Skema B. <b class="dash-skeleton" data-draw="nilai" data-source="hitungH1" data-field="signifikan" data-row="0" data-fmt="int">—</b> dari <b class="dash-skeleton" data-draw="nilai" data-source="hitungH1" data-field="total" data-row="0" data-fmt="int">—</b> peningkatan tetap signifikan setelah koreksi.</p>
+    <div class="hx-tablewrap">
+      <table class="hx-table" data-source="vsTanpa" data-row-key="pasangan">
+        <thead><tr><th data-field="algoritma">Algoritma</th><th data-field="strategi">Strategi</th><th data-field="selisih" data-fmt="s4" class="hx-num">Selisih</th><th data-field="t" data-fmt="f3" class="hx-num">t</th><th data-field="p" data-fmt="p5" class="hx-num">p</th><th data-field="p_holm" data-fmt="p5" class="hx-num">p Holm</th><th data-field="keputusan" data-fmt="keputusan">Keputusan</th></tr></thead>
+        <tbody data-draw="tabel"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="hx-card" id="uji-interaksi">
+    <h3 class="hx-h3">Apakah manfaat strategi berbeda antara SVM dan MNB?</h3>
+    <p class="hx-p-sm">Peningkatan <i>macro-F1</i> terhadap tanpa penanganan pada setiap algoritma, lalu selisih keduanya diuji per lipatan.</p>
+    <div class="hx-tablewrap">
+      <table class="hx-table" data-source="interaksi" data-row-key="skema,strategi" data-saring="skema=B">
+        <thead><tr><th data-field="strategi" data-fmt="strategi">Strategi</th><th data-field="peningkatan_LinearSVC" data-fmt="s4" class="hx-num">Peningkatan SVM</th><th data-field="peningkatan_MultinomialNB" data-fmt="s4" class="hx-num">Peningkatan MNB</th><th data-field="selisih_peningkatan" data-fmt="s4" class="hx-num">Selisih</th><th data-field="p_holm" data-fmt="p5" class="hx-num">p Holm</th><th data-field="signifikan_0.05" data-fmt="ya">Signifikan</th></tr></thead>
+        <tbody data-draw="tabel"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="hx-grid2">
+    <div class="hx-card" id="confusion-matrix">
+      <h3 class="hx-h3">Confusion matrix gabungan lima lipatan</h3>
+      <label class="hx-label" for="pilih-cm">Konfigurasi Skema B</label>
+      <select class="dash-select" id="pilih-cm" aria-label="Pilih konfigurasi confusion matrix">
+        <option value="LinearSVC|tanpa">SVM · tanpa penanganan</option>
+        <option value="LinearSVC|ros">SVM · random oversampling</option>
+        <option value="LinearSVC|bobot">SVM · pembobotan kelas</option>
+        <option value="LinearSVC|smote">SVM · SMOTE</option>
+        <option value="MultinomialNB|tanpa">MNB · tanpa penanganan</option>
+        <option value="MultinomialNB|ros">MNB · random oversampling</option>
+        <option value="MultinomialNB|bobot">MNB · pembobotan kelas</option>
+        <option value="MultinomialNB|smote">MNB · SMOTE</option>
+      </select>
+      <div class="hx-chart hx-chart-cm dash-skeleton" data-draw="g-cm" data-source="cm" data-label="Confusion matrix tiga kelas untuk konfigurasi terpilih"></div>
+      <p class="hx-note">Baris = label sebenarnya, kolom = prediksi. Persen = proporsi per baris (<i>recall</i>).</p>
+    </div>
+    <div class="hx-card" id="ablasi-stemming">
+      <h3 class="hx-h3">Ablasi stemming (E19)</h3>
+      <p class="hx-p-sm">Konfigurasi terbaik SVM + pembobotan kelas dijalankan ulang dengan stemming Sastrawi.</p>
+      <dl class="hx-dl">
+        <dt>Dengan stemming (E19)</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="stem" data-field="e19" data-row="0" data-fmt="f4">—</span></dd>
+        <dt>Tanpa stemming (E03)</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="stem" data-field="e03" data-row="0" data-fmt="f4">—</span></dd>
+        <dt>Selisih</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="stem" data-field="selisih" data-row="0" data-fmt="s4">—</span></dd>
+      </dl>
+      <p class="hx-note">Stemming tidak memperbaiki <i>macro-F1</i>, sehingga pipeline utama tetap tanpa stemming dan tanpa penghapusan stopword.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hx-sec" id="rm2">
+  <p class="hx-rq">Rumusan masalah 2</p>
+  <h2 class="hx-h2">Seberapa besar kebocoran data menggelembungkan kinerja?</h2>
+  <p class="hx-p">Selisih Skema A − B mengukur inflasi akibat duplikasi teks. Selisih Skema C − B mengukur inflasi bila TF-IDF dan SMOTE dipasang sebelum data dibagi.</p>
+  <div class="hx-tiles hx-tiles-4" id="angka-kebocoran">
+    <div class="hx-tile">
+      <p class="hx-tile-label">Rata-rata A − B</p>
+      <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="wilcoxon" data-field="nilai" data-where="butir=selisih_rerata" data-fmt="s4">—</span></p>
+      <p class="hx-tile-sub">Wilcoxon W = <span class="dash-skeleton" data-draw="nilai" data-source="wilcoxon" data-field="nilai" data-where="butir=W" data-fmt="int">—</span>; p = <span class="dash-skeleton" data-draw="nilai" data-source="wilcoxon" data-field="nilai" data-where="butir=p" data-fmt="p4">—</span>; A lebih tinggi pada <span class="dash-skeleton" data-draw="nilai" data-source="hitungAB" data-field="lebih_tinggi" data-row="0" data-fmt="int">—</span> dari <span class="dash-skeleton" data-draw="nilai" data-source="hitungAB" data-field="total" data-row="0" data-fmt="int">—</span> konfigurasi</p>
+    </div>
+    <div class="hx-tile">
+      <p class="hx-tile-label">Simpangan baku antarlipatan</p>
+      <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="rasioSd" data-fmt="f1">—</span>×</p>
+      <p class="hx-tile-sub">lebih besar di B (<span class="dash-skeleton" data-draw="nilai" data-source="sdSkema" data-field="sd_rerata" data-where="skema=B" data-fmt="f4">—</span>) daripada di A (<span class="dash-skeleton" data-draw="nilai" data-source="sdSkema" data-field="sd_rerata" data-where="skema=A" data-fmt="f4">—</span>)</p>
+    </div>
+    <div class="hx-tile">
+      <p class="hx-tile-label">Perbandingan signifikan setelah Holm</p>
+      <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="hitungSig" data-field="signifikan" data-where="skema=A" data-fmt="int">—</span> <small>vs</small> <span class="dash-skeleton" data-draw="nilai" data-source="hitungSig" data-field="signifikan" data-where="skema=B" data-fmt="int">—</span></p>
+      <p class="hx-tile-sub">dari <span class="dash-skeleton" data-draw="nilai" data-source="hitungSig" data-field="total" data-where="skema=A" data-fmt="int">—</span> pasangan: Skema A vs Skema B</p>
+    </div>
+    <div class="hx-tile">
+      <p class="hx-tile-label">Kebocoran sisa di Skema B</p>
+      <p class="hx-big"><span class="dash-skeleton" data-draw="nilai" data-source="smoteDiag" data-field="nilai" data-where="butir=vektor_identik_lintas_grup" data-fmt="int">—</span></p>
+      <p class="hx-tile-sub">vektor TF-IDF identik lintas grup, menyentuh <span class="dash-skeleton" data-draw="nilai" data-source="smoteDiag" data-field="nilai" data-where="butir=baris_terdampak_kebocoran_sisa" data-fmt="int">—</span> baris</p>
+    </div>
+  </div>
+  <div class="hx-card" id="grafik-skema">
+    <h3 class="hx-h3"><i>Macro-F1</i> setiap konfigurasi pada tiga skema</h3>
+    <div class="hx-chart hx-chart-lg dash-skeleton" data-draw="g-skema" data-source="dekomposisi" data-label="Titik macro-F1 Skema B, A, dan C untuk delapan konfigurasi"></div>
+    <p class="hx-note">Selisih Skema C mencampur efek kebocoran dengan perubahan distribusi data uji, karena data uji ikut memuat sampel sintetis dan menjadi seimbang.</p>
+  </div>
+  <div class="hx-card" id="grafik-lipatan-skema">
+    <h3 class="hx-h3">Kebocoran membuat hasil tampak lebih pasti</h3>
+    <p class="hx-p-sm">Setiap titik adalah <i>macro-F1</i> satu lipatan. Rata-rata hampir sama, tetapi lipatan Skema A berkumpul rapat sehingga hampir setiap perbedaan tampak signifikan. Sebagian sebaran Skema B juga berasal dari ukuran lipatan yang tidak seragam.</p>
+    <div class="hx-chart hx-chart-lg dash-skeleton" data-draw="g-strip" data-source="lipatan" data-label="Sebaran macro-F1 lima lipatan untuk Skema A dan Skema B pada delapan konfigurasi"></div>
+  </div>
+  <div class="hx-grid2">
+    <div class="hx-card" id="terlihat-tidak">
+      <h3 class="hx-h3">Skema A: teks terlihat saat latih vs tidak</h3>
+      <p class="hx-p-sm">Baris uji yang teksnya terlihat saat latih (<span class="dash-skeleton" data-draw="nilai" data-source="terlihatA" data-field="n" data-where="konfigurasi=A|LinearSVC|tanpa&amp;kelompok=terlihat" data-fmt="int">—</span> baris) dibandingkan yang tidak (<span class="dash-skeleton" data-draw="nilai" data-source="terlihatA" data-field="n" data-where="konfigurasi=A|LinearSVC|tanpa&amp;kelompok=tidak terlihat" data-fmt="int">—</span> baris). Teks duplikat juga cenderung lebih pendek, jadi selisih ini mencampur kebocoran dengan tingkat kesulitan.</p>
+      <div class="hx-tablewrap">
+        <table class="hx-table" data-source="terlihat" data-row-key="kunci">
+          <thead><tr><th data-field="konfigurasi">Konfigurasi</th><th data-field="terlihat" data-fmt="f4" class="hx-num">Terlihat</th><th data-field="tidak_terlihat" data-fmt="f4" class="hx-num">Tidak terlihat</th><th data-field="selisih" data-fmt="s4" class="hx-num">Selisih</th></tr></thead>
+          <tbody data-draw="tabel"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="hx-card" id="diagnostik-smote">
+      <h3 class="hx-h3">Mengapa SMOTE tidak lebih unggul?</h3>
+      <dl class="hx-dl">
+        <dt>Tetangga terdekat SMOTE yang berjarak nol</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="smoteDiag" data-field="nilai" data-where="butir=smote_tetangga_jarak_nol_persen" data-fmt="pct2">—</span></dd>
+        <dt>Sampel netral yang seluruh tetangganya berjarak nol</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="smoteDiag" data-field="nilai" data-where="butir=smote_sampel_netral_semua_tetangga_nol_persen" data-fmt="pct2">—</span></dd>
+      </dl>
+      <p class="hx-note">Interpolasi antara dua titik yang identik menghasilkan titik yang sama, sehingga sebagian sampel sintetis SMOTE tidak berbeda dari <i>random oversampling</i>.</p>
+      <p class="hx-note">Dihitung dari prediksi gabungan (<i>out-of-fold</i>), inflasi A − B rata-rata <b class="dash-skeleton" data-draw="nilai" data-source="oofAB" data-field="nilai" data-where="butir=inflasi_rerata" data-fmt="f4">—</b> (W = <span class="dash-skeleton" data-draw="nilai" data-source="oofAB" data-field="nilai" data-where="butir=W" data-fmt="int">—</span>; p = <span class="dash-skeleton" data-draw="nilai" data-source="oofAB" data-field="nilai" data-where="butir=p" data-fmt="p4">—</span>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="hx-sec" id="rm3">
+  <p class="hx-rq">Rumusan masalah 3</p>
+  <h2 class="hx-h2">Apakah kinerja dan manfaat strategi mengikuti rasio ketimpangan?</h2>
+  <p class="hx-p">Setiap titik adalah satu aplikasi: rasio ketimpangan (kelas terbanyak dibagi kelas tersedikit) melawan rata-rata <i>macro-F1</i> delapan konfigurasi Skema B. Ukuran titik mengikuti jumlah ulasan.</p>
+  <div class="hx-card" id="grafik-aplikasi">
+    <div class="hx-chart hx-chart-lg dash-skeleton" data-draw="g-app" data-source="perAplikasi" data-label="Sebaran rasio ketimpangan dan rata-rata macro-F1 enam aplikasi"></div>
+    <p class="hx-note">Korelasi Spearman rasio ketimpangan dengan rata-rata <i>macro-F1</i>: ρ = <b class="dash-skeleton" data-draw="nilai" data-source="spearman" data-field="nilai" data-where="butir=rho" data-fmt="f3">—</b>, p = <b class="dash-skeleton" data-draw="nilai" data-source="spearman" data-field="nilai" data-where="butir=p" data-fmt="f3">—</b> (n = <span class="dash-skeleton" data-draw="nilai" data-source="spearman" data-field="nilai" data-where="butir=n" data-fmt="int">—</span>). Korelasi rasio dengan besar peningkatan tiap strategi berkisar <b class="dash-skeleton" data-draw="nilai" data-source="rentangRho" data-field="min" data-row="0" data-fmt="f3">—</b> sampai <b class="dash-skeleton" data-draw="nilai" data-source="rentangRho" data-field="max" data-row="0" data-fmt="f3">—</b> pada enam kombinasi algoritma dan strategi, tanpa pola yang konsisten.</p>
+    <p class="hx-note">Rata-rata terendah ada pada <b class="dash-skeleton" data-draw="nilai" data-source="urutAplikasi" data-field="aplikasi" data-where="urut=1">—</b> (<span class="dash-skeleton" data-draw="nilai" data-source="urutAplikasi" data-field="rata_macro_f1" data-where="urut=1" data-fmt="f4">—</span>), yang hanya memiliki <span class="dash-skeleton" data-draw="nilai" data-source="urutAplikasi" data-field="n" data-where="urut=1" data-fmt="int">—</span> ulasan dengan rasio ketimpangan <span class="dash-skeleton" data-draw="nilai" data-source="urutAplikasi" data-field="rasio" data-where="urut=1" data-fmt="f1">—</span>.</p>
+  </div>
+  <div class="hx-card" id="tabel-aplikasi">
+    <h3 class="hx-h3"><i>Macro-F1</i> per aplikasi pada Skema B</h3>
+    <div class="hx-tablewrap">
+      <table class="hx-table" data-source="perAplikasi" data-row-key="aplikasi">
+        <thead><tr><th data-field="aplikasi">Aplikasi</th><th data-field="n" data-fmt="int" class="hx-num">n</th><th data-field="persen_netral" data-fmt="pct2" class="hx-num">Netral</th><th data-field="rasio" data-fmt="f1" class="hx-num">Rasio</th><th data-field="svm_bobot" data-fmt="f4" class="hx-num">SVM + bobot</th><th data-field="mnb_smote" data-fmt="f4" class="hx-num">MNB + SMOTE</th><th data-field="rata_macro_f1" data-fmt="f4" class="hx-num">Rata-rata</th></tr></thead>
+        <tbody data-draw="tabel"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="hx-sec" id="hipotesis">
+  <h2 class="hx-h2">Status hipotesis</h2>
+  <div class="hx-hyps">
+    <div class="hx-hyp" id="h1">
+      <p class="hx-badge hx-badge-partial">H1 · didukung sebagian</p>
+      <p class="hx-p-sm">Semua strategi menaikkan <i>macro-F1</i> dan F1 kelas netral, tetapi hanya <b class="dash-skeleton" data-draw="nilai" data-source="hitungH1" data-field="signifikan" data-row="0" data-fmt="int">—</b> dari <b class="dash-skeleton" data-draw="nilai" data-source="hitungH1" data-field="total" data-row="0" data-fmt="int">—</b> peningkatan yang signifikan setelah koreksi Holm. Perbedaan manfaat antara SVM dan MNB signifikan hanya pada SMOTE (p Holm = <b class="dash-skeleton" data-draw="nilai" data-source="interaksi" data-field="p_holm" data-where="skema=B&amp;strategi=smote" data-fmt="p5">—</b>).</p>
+    </div>
+    <div class="hx-hyp" id="h2">
+      <p class="hx-badge hx-badge-yes">H2 · didukung</p>
+      <p class="hx-p-sm"><i>Macro-F1</i> Skema A lebih tinggi daripada Skema B pada <b class="dash-skeleton" data-draw="nilai" data-source="hitungAB" data-field="lebih_tinggi" data-row="0" data-fmt="int">—</b> dari <b class="dash-skeleton" data-draw="nilai" data-source="hitungAB" data-field="total" data-row="0" data-fmt="int">—</b> konfigurasi (Wilcoxon p = <b class="dash-skeleton" data-draw="nilai" data-source="wilcoxon" data-field="nilai" data-where="butir=p" data-fmt="p4">—</b>), dan Skema C lebih tinggi lagi pada kedua algoritma. Inflasi rata-rata akibat duplikasi kecil, tetapi kebocoran membuat perbedaan tampak jauh lebih pasti.</p>
+    </div>
+    <div class="hx-hyp" id="h3">
+      <p class="hx-badge hx-badge-no">H3 · tidak didukung</p>
+      <p class="hx-p-sm">Tidak ada keterkaitan yang jelas antara rasio ketimpangan dan kinerja maupun besar manfaat strategi (Spearman ρ = <b class="dash-skeleton" data-draw="nilai" data-source="spearman" data-field="nilai" data-where="butir=rho" data-fmt="f3">—</b>, p = <b class="dash-skeleton" data-draw="nilai" data-source="spearman" data-field="nilai" data-where="butir=p" data-fmt="f3">—</b>). Dengan hanya enam aplikasi, hasil ini dibaca secara deskriptif.</p>
+    </div>
+  </div>
+  <p class="hx-note">Pembahasan lengkap setiap hipotesis disajikan pada Bab IV.</p>
+</section>
+
+<section class="hx-sec" id="reproduksi">
+  <h2 class="hx-h2">Reproduksi</h2>
+  <p class="hx-p">Seluruh angka di halaman ini dibaca dari berkas hasil notebook Google Colab (arsip <i>Hasil_IGAR_DATA_PENUH</i>). Berkas-berkas itu tercantum di bawah dan bisa diunduh. Arahkan kursor ke sebuah angka untuk melihat berkas asalnya; setiap grafik dan tabel juga mencantumkan sumbernya.</p>
+  <div class="hx-grid2">
+    <div class="hx-card" id="konfigurasi">
+      <h3 class="hx-h3">Konfigurasi eksperimen</h3>
+      <dl class="hx-dl">
+        <dt>Mode</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.mode">—</span></dd>
+        <dt>Lipatan · seed</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.N_LIPATAN" data-fmt="int">—</span> · <span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.SEED" data-fmt="int">—</span></dd>
+        <dt>TF-IDF: ngram_range · min_df</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.TFIDF.ngram_range">—</span> · <span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.TFIDF.min_df" data-fmt="int">—</span></dd>
+        <dt>TF-IDF: sublinear_tf · norm</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.TFIDF.sublinear_tf">—</span> · <span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.TFIDF.norm">—</span></dd>
+        <dt>SVM (LinearSVC) C</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.SVC_KW.C" data-fmt="f1">—</span></dd>
+        <dt>MNB (MultinomialNB) alpha</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.MNB_ALPHA" data-fmt="f1">—</span></dd>
+        <dt>SMOTE: k · target</dt><dd><span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.SMOTE_K" data-fmt="int">—</span> · <span class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=isi.SMOTE_TARGET">—</span></dd>
+        <dt>Sidik jari konfigurasi</dt><dd><code class="dash-skeleton" data-draw="nilai" data-source="konfig" data-field="nilai" data-where="parameter=sidik">—</code></dd>
+      </dl>
+    </div>
+    <div class="hx-card" id="versi-pustaka">
+      <h3 class="hx-h3">Versi pustaka</h3>
+      <div class="hx-tablewrap">
+        <table class="hx-table" data-source="versi" data-row-key="pustaka">
+          <thead><tr><th data-field="pustaka">Pustaka</th><th data-field="versi">Versi</th></tr></thead>
+          <tbody data-draw="tabel"></tbody>
+        </table>
+      </div>
+      <p class="hx-note">Lama eksekusi seluruh tahap: <b class="dash-skeleton" data-draw="nilai" data-source="waktu" data-field="jam" data-row="0" data-fmt="int">—</b> jam <b class="dash-skeleton" data-draw="nilai" data-source="waktu" data-field="menit" data-row="0" data-fmt="int">—</b> menit.</p>
+    </div>
+  </div>
+  <div class="hx-card" id="berkas-sumber">
+    <h3 class="hx-h3">Berkas sumber</h3>
+    <p class="hx-p-sm">Salinan apa adanya dari folder <code>tabel/</code> dan <code>checkpoint/</code> arsip hasil Colab.</p>
+    <div class="hx-tablewrap">
+      <table class="hx-table hx-berkas">
+        <thead><tr><th>Berkas</th><th>Isi</th><th class="hx-num">Ukuran</th></tr></thead>
+        <tbody>
+          <tr><td><a href="data/tabel/ringkasan_skenario.csv" download><code>ringkasan_skenario.csv</code></a></td><td>Rata-rata dan simpangan baku metrik lima lipatan untuk skenario E01–E19.</td><td class="hx-num">2,2 KB</td></tr>
+          <tr><td><a href="data/tabel/hasil_per_lipatan.csv" download><code>hasil_per_lipatan.csv</code></a></td><td>Metrik setiap pelatihan: 19 skenario × 5 lipatan.</td><td class="hx-num">28,1 KB</td></tr>
+          <tr><td><a href="data/tabel/uji_signifikansi.csv" download><code>uji_signifikansi.csv</code></a></td><td>Corrected resampled t-test dengan koreksi Holm untuk 28 pasangan konfigurasi per skema.</td><td class="hx-num">3,9 KB</td></tr>
+          <tr><td><a href="data/tabel/uji_interaksi_algoritma.csv" download><code>uji_interaksi_algoritma.csv</code></a></td><td>Selisih peningkatan SVM dan MNB per strategi, diuji per lipatan.</td><td class="hx-num">449 B</td></tr>
+          <tr><td><a href="data/tabel/dekomposisi_inflasi.csv" download><code>dekomposisi_inflasi.csv</code></a></td><td>Macro-F1 Skema B, A, dan C per konfigurasi beserta selisihnya.</td><td class="hx-num">457 B</td></tr>
+          <tr><td><a href="data/tabel/confusion_matrix.csv" download><code>confusion_matrix.csv</code></a></td><td>Jumlah prediksi gabungan lima lipatan per kelas aktual dan prediksi, Skema A dan B.</td><td class="hx-num">6,1 KB</td></tr>
+          <tr><td><a href="data/tabel/distribusi_per_aplikasi.csv" download><code>distribusi_per_aplikasi.csv</code></a></td><td>Jumlah ulasan negatif, netral, dan positif setiap aplikasi beserta rasio ketimpangan.</td><td class="hx-num">291 B</td></tr>
+          <tr><td><a href="data/tabel/metrik_per_aplikasi.csv" download><code>metrik_per_aplikasi.csv</code></a></td><td>Macro-F1, F1 netral, dan accuracy setiap konfigurasi untuk tiap aplikasi.</td><td class="hx-num">5,6 KB</td></tr>
+          <tr><td><a href="data/tabel/audit_lipatan.csv" download><code>audit_lipatan.csv</code></a></td><td>Ukuran data latih dan uji serta selisih proporsi kelas setiap lipatan.</td><td class="hx-num">292 B</td></tr>
+          <tr><td><a href="data/tabel/pemeriksaan_integritas.csv" download><code>pemeriksaan_integritas.csv</code></a></td><td>Pemeriksaan otomatis atas kelengkapan dan keabsahan hasil.</td><td class="hx-num">1,0 KB</td></tr>
+          <tr><td><a href="data/tabel/skema_A_terlihat_vs_tidak.csv" download><code>skema_A_terlihat_vs_tidak.csv</code></a></td><td>Macro-F1 baris uji Skema A yang teksnya terlihat dan tidak terlihat saat latih.</td><td class="hx-num">758 B</td></tr>
+          <tr><td><a href="data/checkpoint/audit_data.json" download><code>audit_data.json</code></a></td><td>Jumlah baris, grup teks, duplikasi, label konflik, dan panjang ulasan.</td><td class="hx-num">511 B</td></tr>
+          <tr><td><a href="data/checkpoint/baseline.json" download><code>baseline.json</code></a></td><td>Accuracy dan macro-F1 baseline kelas mayoritas dan aturan panjang teks.</td><td class="hx-num">166 B</td></tr>
+          <tr><td><a href="data/checkpoint/diagnostik_smote.json" download><code>diagnostik_smote.json</code></a></td><td>Tetangga SMOTE berjarak nol, vektor identik lintas grup, dan baris uji Skema A yang terlihat.</td><td class="hx-num">229 B</td></tr>
+          <tr><td><a href="data/checkpoint/spearman_rm3.json" download><code>spearman_rm3.json</code></a></td><td>Korelasi rasio ketimpangan dengan rata-rata macro-F1 per aplikasi.</td><td class="hx-num">66 B</td></tr>
+          <tr><td><a href="data/checkpoint/wilcoxon_A_vs_B.json" download><code>wilcoxon_A_vs_B.json</code></a></td><td>Uji Wilcoxon atas delapan pasangan macro-F1 Skema A dan B.</td><td class="hx-num">72 B</td></tr>
+          <tr><td><a href="data/checkpoint/inflasi_oof_A_vs_B.json" download><code>inflasi_oof_A_vs_B.json</code></a></td><td>Selisih macro-F1 out-of-fold Skema A dan B beserta uji Wilcoxon.</td><td class="hx-num">95 B</td></tr>
+          <tr><td><a href="data/checkpoint/versi_pustaka.json" download><code>versi_pustaka.json</code></a></td><td>Versi Python dan pustaka saat eksperimen dijalankan.</td><td class="hx-num">160 B</td></tr>
+          <tr><td><a href="data/checkpoint/konfigurasi.json" download><code>konfigurasi.json</code></a></td><td>Parameter eksperimen, sidik jari konfigurasi, dan waktu dibuat.</td><td class="hx-num">569 B</td></tr>
+          <tr><td><a href="data/checkpoint/tahap_13.json" download><code>tahap_13.json</code></a></td><td>Status dan waktu selesai tahap 13 notebook.</td><td class="hx-num">158 B</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<footer class="hx-kaki">
+  <p>Moch. Azril Bachtiar A.F. · Teknik Informatika, Fakultas Sains dan Teknologi, Universitas Nahdlatul Ulama Sunan Giri.</p>
+  <p>Angka dibaca dari arsip hasil notebook Google Colab <i>Hasil_IGAR_DATA_PENUH</i> (12 November 2026). Grafik digambar dengan D3.js v7.9.0 (lisensi ISC).</p>
+</footer>
+</div>
+</div>
+<script src="assets/vendor/d3.v7.9.0.min.js"></script>
+<script src="data/bundel.js"></script>
+<script src="assets/runtime.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/grafik.js"></script>
+<script src="assets/kontrol.js"></script>
+<script src="assets/situs.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* Token warna dan tipografi untuk versi mandiri. Terang sebagai dasar, gelap mengikuti sistem atau tombol tema. */
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: Georgia, Cambria, "Times New Roman", serif;
+  --cds-font-size-caption: 13px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 17px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 20px; --cds-gap-xl: 28px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 30px;
+  --cds-radius: 10px;
+
+  --color-bg: #faf9f5;
+  --color-panel: #ffffff;
+  --color-fg: #1f1e1c;
+  --color-fg-muted: #66625a;
+  --color-border-line: #e4e0d6;
+  --color-ok: #2a7a4b;
+  --color-warn: #a8611a;
+  --color-bad: #b8392b;
+  --cds-text-secondary: #66625a;
+  --cds-chart-muted: #c9c4b8;
+  --cds-chart-grid: #ece9e1;
+  --cds-chart-axis: #cfcabd;
+  --cds-chart-reference: #7d786d;
+  --cds-surface-popover: #ffffff;
+  --cds-border: #e0ddd3;
+  --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, .12);
+  --s1: #2f6db5;
+  --s2: #d07a26;
+  --s3: #7e63b0;
+  --s4: #b8392b;
+  --s5: #2a8f80;
+  --skeleton: #ece9e1;
+  --link: #2a62a3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #1b1a18;
+    --color-panel: #24231f;
+    --color-fg: #ecebe6;
+    --color-fg-muted: #a7a297;
+    --color-border-line: #3a3833;
+    --color-ok: #5fbf86;
+    --color-warn: #e39a52;
+    --color-bad: #ec7a6b;
+    --cds-text-secondary: #a7a297;
+    --cds-chart-muted: #59554d;
+    --cds-chart-grid: #302e2a;
+    --cds-chart-axis: #4a4740;
+    --cds-chart-reference: #b3ad9f;
+    --cds-surface-popover: #2c2b27;
+    --cds-border: #45423c;
+    --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45);
+    --s1: #6fa6ee;
+    --s2: #f0a35c;
+    --s3: #b49ce0;
+    --s4: #ec7a6b;
+    --s5: #55c2b2;
+    --skeleton: #302e2a;
+    --link: #8ab8f2;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1b1a18;
+  --color-panel: #24231f;
+  --color-fg: #ecebe6;
+  --color-fg-muted: #a7a297;
+  --color-border-line: #3a3833;
+  --color-ok: #5fbf86;
+  --color-warn: #e39a52;
+  --color-bad: #ec7a6b;
+  --cds-text-secondary: #a7a297;
+  --cds-chart-muted: #59554d;
+  --cds-chart-grid: #302e2a;
+  --cds-chart-axis: #4a4740;
+  --cds-chart-reference: #b3ad9f;
+  --cds-surface-popover: #2c2b27;
+  --cds-border: #45423c;
+  --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45);
+  --s1: #6fa6ee;
+  --s2: #f0a35c;
+  --s3: #b49ce0;
+  --s4: #ec7a6b;
+  --s5: #55c2b2;
+  --skeleton: #302e2a;
+  --link: #8ab8f2;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; }
+.hx-halaman {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 24px;
+}
+@media (min-width: 760px) {
+  .hx-halaman {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+a { color: var(--link); }
+.dash-skeleton { background: var(--skeleton); color: transparent !important; border-radius: 4px; }
+.dash-select {
+  font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 8px;
+  border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg);
+}
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }

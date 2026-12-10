@@ -1,0 +1,9 @@
+algoritma,strategi,macroF1_B,macroF1_A,macroF1_C,inflasi_B_ke_A,inflasi_A_ke_C,inflasi_B_ke_C
+LinearSVC,tanpa,0.6049,0.6068,,0.0019,,
+LinearSVC,ros,0.6454,0.6482,,0.0028,,
+LinearSVC,bobot,0.6627,0.6643,,0.0016,,
+LinearSVC,smote,0.6379,0.6434,0.7553,0.0055,0.1119,0.1174
+MultinomialNB,tanpa,0.591,0.593,,0.002,,
+MultinomialNB,ros,0.6304,0.6344,,0.004,,
+MultinomialNB,bobot,0.6313,0.6342,,0.0029,,
+MultinomialNB,smote,0.6367,0.6409,0.7079,0.0042,0.067,0.0712
